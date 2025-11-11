@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* -------------------------------
+   🎨 THEME COLORS & BRAND STYLE
+-------------------------------- */
+@theme {
+  /* Brand Colors - Green Theme matching logo (#9ABF00) */
+  --color-brand-50: #f7fee7;
+  --color-brand-100: #ecfccb;
+  --color-brand-200: #d9f99d;
+  --color-brand-300: #bef264;
+  --color-brand-400: #a3e635;
+  --color-brand-500: #84cc16;
+  --color-brand-600: #9ABF00;
+  --color-brand-700: #7a9a00;
+  --color-brand-800: #5a7500;
+  --color-brand-900: #3a5000;
+}
+
+/* -------------------------------
+   🌱 BASE STYLES
+-------------------------------- */
+@layer base {
+  :root {
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.06);
+    --elevation-2: 0 4px 10px -2px rgb(0 0 0 / 0.08);
+    --elevation-3: 0 12px 24px -8px rgb(0 0 0 / 0.16);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    background-color: #f9fafb;
+  }
+
+  #root {
+    height: 100%;
+    width: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+
+/* -------------------------------
+   🧭 UTILITIES
+-------------------------------- */
+@layer utilities {
+  .app-bg {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(154, 191, 0, 0.08), transparent 60%),
+      radial-gradient(1000px 500px at -10% 10%, rgba(132, 204, 22, 0.06), transparent 60%),
+      linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  }
+
+  .grid-overlay {
+    background-image: linear-gradient(to right, rgba(100, 116, 139, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(100, 116, 139, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+}
+
+/* -------------------------------
+   🎚️ SCROLLBAR & FOCUS STYLES
+-------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #9ABF00;
+  outline-offset: 2px;
+}
+
+/* -------------------------------
+   📊 CHART OVERRIDES
+-------------------------------- */
+.e-chart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.e-chart .e-series-group {
+  fill: #9ABF00 !important;
+}
+
+/* -------------------------------
+   📱 RESPONSIVE & ANIMATIONS
+-------------------------------- */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
